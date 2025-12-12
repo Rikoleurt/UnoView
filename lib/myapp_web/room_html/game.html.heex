@@ -1,0 +1,27 @@
+<h1>Partie <%= @game_id %> (en cours)</h1>
+
+<h2>Carte au sommet de la défausse</h2>
+<pre><%= inspect(hd(@game.turn.discard_pile)) %></pre>
+
+<h2>Ordre des joueurs</h2>
+<ul>
+  <%= for {p, idx} <- Enum.with_index(@game.turn.players) do %>
+    <li>
+      <%= if idx == @game.turn.token_index do %>
+        <strong>➡ <%= p.name %> (à jouer)</strong>
+      <% else %>
+        <%= p.name %>
+      <% end %>
+      — cartes: <%= length(p.deck) %>
+    </li>
+  <% end %>
+</ul>
+
+<p>
+  Direction:
+  <%= if @game.turn.direction == 1, do: "horaire", else: "anti-horaire" %>
+</p>
+
+<hr />
+
+<p><a href={~p"/rooms/#{@game_id}"}>Rafraîchir</a></p>

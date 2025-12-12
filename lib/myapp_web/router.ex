@@ -23,6 +23,8 @@ defmodule MyappWeb.Router do
     get "/rooms/:id", RoomController, :show
     # Formulaire pour rejoindre une room
     post "/rooms/:id/join", RoomController, :join
+    post "/rooms/:id/start", RoomController, :start
+    live "/rooms/:id", RoomLive
   end
 
 

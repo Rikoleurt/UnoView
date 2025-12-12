@@ -3,14 +3,13 @@
 <h2>Joueurs dans la room</h2>
 <ul>
   <%= for player <- @game.players do %>
-    <li><%= player %></li>
+    <li><%= player.name %></li>
   <% end %>
 </ul>
 
 <h2>Rejoindre la partie</h2>
 
 <form action={~p"/rooms/#{@game_id}/join"} method="post">
-  <!-- CSRF token obligatoire -->
   <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
 
   <label>
@@ -19,4 +18,11 @@
   </label>
 
   <button type="submit">Rejoindre</button>
+</form>
+
+<h2>Démarrer</h2>
+
+<form action={~p"/rooms/#{@game_id}/start"} method="post">
+  <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+  <button type="submit">Start</button>
 </form>
