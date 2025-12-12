@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="uno" type="mix">
+    <CLASSES />
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/../Repositories/Uno/uno/lib" />
+      <root url="file://$PROJECT_DIR$/../Repositories/Uno/uno/lib" />
+      <root url="file://$PROJECT_DIR$/../Repositories/Uno/uno/lib" />
+    </SOURCES>
+  </library>
+</component>
