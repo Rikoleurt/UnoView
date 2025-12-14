@@ -9,20 +9,42 @@
 
 <h2>Rejoindre la partie</h2>
 
-<form action={~p"/rooms/#{@game_id}/join"} method="post">
-  <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+<%= if @current_player_name do %>
+  <p>Connecté en tant que : <strong><%= @current_player_name %></strong></p>
+<% else %>
+  <form action={~p"/rooms/#{@game_id}/join"} method="post">
+    <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
 
-  <label>
-    Nom du joueur :
-    <input type="text" name="player_name" />
-  </label>
+    <label>
+      Nom du joueur :
+      <input type="text" name="player_name" required minlength="1" />
+    </label>
 
-  <button type="submit">Rejoindre</button>
-</form>
+    <button type="submit">Rejoindre</button>
+  </form>
+<% end %>
+
 
 <h2>Démarrer</h2>
 
-<form action={~p"/rooms/#{@game_id}/start"} method="post">
+<form action={~p"/rooms/#{@game_id}/start"} method="post" style="margin-top: 12px;">
   <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
-  <button type="submit">Start</button>
+
+  <button
+    type="submit"
+    style="
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      background: #22c55e;
+      color: white;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    "
+  >
+     Start game
+  </button>
 </form>

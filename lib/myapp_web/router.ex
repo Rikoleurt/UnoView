@@ -24,7 +24,9 @@ defmodule MyappWeb.Router do
     # Formulaire pour rejoindre une room
     post "/rooms/:id/join", RoomController, :join
     post "/rooms/:id/start", RoomController, :start
-    live "/rooms/:id", RoomLive
+    post "/rooms/:id/play", RoomController, :play
+
+    #    live "/rooms/:id", RoomLive
   end
 
 
